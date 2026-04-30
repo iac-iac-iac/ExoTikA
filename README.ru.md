@@ -67,6 +67,8 @@
 
 ## Быстрый старт
 
+Готовые установщики **Windows x64** (MSI и NSIS) — в разделе **[GitHub Releases](https://github.com/iac-iac-iac/ExoTikA/releases)**.
+
 ```bash
 npm install
 npm run tauri dev

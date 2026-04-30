@@ -68,6 +68,8 @@ Release process and legal checklist (future): [`docs/plan/phase-07-release.md`](
 
 ## Quick start
 
+Prebuilt **Windows x64** installers (MSI and NSIS) are on **[GitHub Releases](https://github.com/iac-iac-iac/ExoTikA/releases)**.
+
 ```bash
 npm install
 npm run tauri dev
