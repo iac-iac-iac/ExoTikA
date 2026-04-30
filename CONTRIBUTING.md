@@ -11,7 +11,7 @@ Short guide for a small/pet project; extend as the team grows.
 
 ## Local setup
 
-See the root [`README.md`](README.md) for `npm install`, `npm run tauri dev`, and quality commands.
+See the root readme: [`README.md`](README.md) (English) or [`README.ru.md`](README.ru.md) (Russian) for `npm install`, `npm run tauri dev`, and quality commands.
 
 ## Style
 

@@ -1,61 +1,86 @@
-# ExoTikA
+<div align="center">
+
+[![CI](https://github.com/iac-iac-iac/ExoTikA/actions/workflows/ci.yml/badge.svg)](https://github.com/iac-iac-iac/ExoTikA/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Tauri](https://img.shields.io/badge/Tauri-2-FFC131?logo=tauri)](https://v2.tauri.app)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Rust](https://img.shields.io/badge/Rust-stable-dea584?logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows)](https://github.com/iac-iac-iac/ExoTikA/releases)
+
+**Languages / языки:** [English](README.md) | [Русский](README.ru.md)
+
+---
+
+</div>
 
 ![ExoTikA](assets/readme-banner.png)
 
-Локальный ИИ-компаньон для Windows: чат с памятью, онбординг с PIN и восстановлением, интеграция с **OpenRouter**. Пользовательское имя продукта — **ExoTikA**; имя npm-пакета в репозитории — `exo`.
+---
 
-Документация по проекту собрана в каталоге [`docs/`](docs/): спецификация, пофазный план, модель угроз аутентификации, схема данных.
+## About
 
-## Возможности (текущее состояние)
+**ExoTikA** is a **local-first AI companion** for **Windows**: chat with structured memory, full onboarding (password, PIN, recovery), and **OpenRouter** for model access. NPM package name in this repo is `exo`. Product display name is **ExoTikA**.
 
-- **Десктопное приложение** на базе **Tauri 2** (Rust) и **React 19** (TypeScript, Vite).
-- **Аутентификация и блокировка:** полный пароль, секретный вопрос, PIN, ключ восстановления, автоблокировка по таймауту и при скрытии окна; чувствительные значения через **Windows Credential Manager** (см. [`docs/security/auth-threat-model.md`](docs/security/auth-threat-model.md)).
-- **Чат:** запросы к моделям через **OpenRouter**, хранение ключа в keyring, выбор модели и пресета тона, учёт токенов и оценка стоимости ([`docs/plan/phase-03-chat.md`](docs/plan/phase-03-chat.md)).
-- **Память и заметки:** локальная **SQLite**-база, извлечение фактов, подсказки к сохранению, иерархия «дворца памяти» (план и детали — [`docs/plan/phase-04-memory.md`](docs/plan/phase-04-memory.md)).
-- **Локализация:** русский и английский (i18n), см. ADR [`docs/adr/adr-0003-i18n-ru-en.md`](docs/adr/adr-0003-i18n-ru-en.md).
+Specifications and phased roadmap live in [`docs/`](docs/) (including [`docs/personal-ai-companion-spec.md`](docs/personal-ai-companion-spec.md) and [`docs/plan/README.md`](docs/plan/README.md)).
 
-Полный дорожный план: [`docs/plan/README.md`](docs/plan/README.md). Релизный контур (юридические документы, витрины, подпись сборок): [`docs/plan/phase-07-release.md`](docs/plan/phase-07-release.md).
+---
 
-## Структура репозитория
+## Features (current)
 
-| Путь | Назначение |
-|------|------------|
-| `src/` | Интерфейс: React, маршрутизация экранов, вызовы Tauri API. |
-| `src-tauri/` | Нативная логика: команды Tauri, SQLite, auth, LLM, память, миграции. |
-| `src-tauri/icons/` | Иконки приложения для сборки (PNG, ICO, ICNS и связанные ресурсы). |
-| `assets/` | Статика для README (баннер). |
-| `src-tauri/prompts/` | Шаблоны промптов (например, экстрактор фактов). |
-| `docs/` | Спецификация, фазы, ADR, операционные заметки. |
+- **Desktop stack:** **Tauri 2** (Rust) + **React 19** (TypeScript, Vite).
+- **Auth & lock:** password, secret question, PIN, recovery key, idle / hide auto-lock; secrets via **Windows Credential Manager** ([`docs/security/auth-threat-model.md`](docs/security/auth-threat-model.md)).
+- **Chat:** **OpenRouter**, API key in OS keyring, model and tone presets, token usage and cost estimates ([`docs/plan/phase-03-chat.md`](docs/plan/phase-03-chat.md)).
+- **Memory & notes:** local **SQLite**, fact extraction, save suggestions, memory “palace” hierarchy ([`docs/plan/phase-04-memory.md`](docs/plan/phase-04-memory.md)).
+- **i18n:** Russian and English UI ([`docs/adr/adr-0003-i18n-ru-en.md`](docs/adr/adr-0003-i18n-ru-en.md)).
 
-## Требования
+Release process and legal checklist (future): [`docs/plan/phase-07-release.md`](docs/plan/phase-07-release.md).
 
-- **ОС:** Windows 10 22H2 или новее (целевая платформа MVP).
-- **Node.js:** LTS (рекомендуется 22.x), **npm** (в репозитории зафиксирован `package-lock.json`).
-- **Rust:** stable; инструменты сборки **Tauri** на Windows — [официальные prerequisites](https://v2.tauri.app/start/prerequisites/). Каталог `%USERPROFILE%\.cargo\bin` должен быть в **PATH**.
+---
 
-### Если не находится `cargo` в PowerShell
+## Repository layout
 
-1. Проверка: `cargo --version` в том же терминале.
-2. Временно для сессии:  
+| Path                 | Role                                                     |
+| -------------------- | -------------------------------------------------------- |
+| `src/`               | React UI, Tauri `invoke` calls.                          |
+| `src-tauri/`         | Commands, SQLite, auth, LLM client, memory, migrations.  |
+| `src-tauri/icons/`   | App icons for bundles (PNG, ICO, ICNS, platform extras). |
+| `assets/`            | README banner and static promo assets.                   |
+| `src-tauri/prompts/` | Prompt templates (e.g. memory extractor).                |
+| `docs/`              | Spec, phases, ADRs, ops notes.                           |
+
+---
+
+## Requirements
+
+- **OS:** Windows 10 22H2 or later (MVP target).
+- **Node.js:** LTS (22.x recommended), **npm** (`package-lock.json` committed).
+- **Rust:** stable; Tauri Windows prerequisites: [official guide](https://v2.tauri.app/start/prerequisites/). Ensure `%USERPROFILE%\.cargo\bin` is on **PATH**.
+
+### `cargo` not found in PowerShell
+
+1. Run `cargo --version` in the same terminal.
+2. For the current session:  
    `$env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"`
-3. Постоянно: добавить `C:\Users\<пользователь>\.cargo\bin` в переменную среды **Path** пользователя и перезапустить терминал.
+3. Permanently: add `C:\Users\<you>\.cargo\bin` to user **Path** and restart the terminal.
 
-## Быстрый старт
+---
+
+## Quick start
 
 ```bash
 npm install
 npm run tauri dev
 ```
 
-Открывается **нативное окно** приложения; PIN и команды keyring нужно вводить именно там. Страница `http://localhost:1420` в обычном браузере **не** подходит для полного функционала: API Tauri в этом режиме недоступны.
+Use the **native ExoTikA window** for PIN and keyring flows. Opening `http://localhost:1420` in a standalone browser does **not** expose Tauri APIs.
 
-Сборка установочного артефакта:
+Production installer build:
 
 ```bash
 npm run tauri build
 ```
 
-Проверки качества (frontend):
+Frontend quality:
 
 ```bash
 npm run lint
@@ -63,20 +88,38 @@ npm run format:check
 npm run typecheck
 ```
 
-В каталоге `src-tauri` при разработке полезны: `cargo fmt`, `cargo clippy`, `cargo check`.
+In `src-tauri`: `cargo fmt`, `cargo clippy`, `cargo check`.
 
-## Где хранятся данные на Windows
+---
 
-- **База SQLite:** `%LOCALAPPDATA%\com.exotika.desktop\exo.db` (идентификатор приложения в Tauri: `com.exotika.desktop`).
-- **Резервные копии по умолчанию:** `%LOCALAPPDATA%\com.exotika.desktop\backups\` (файлы вида `exo_backup_*.db`, ротация).
+## Data locations (Windows)
 
-Дополнительную папку бэкапа можно задать в интерфейсе раздела «Данные и бэкап». Не открывайте файл БД сторонними программами одновременно с работающим приложением, если не учитываете риск блокировок.
+- **SQLite DB:** `%LOCALAPPDATA%\com.exotika.desktop\exo.db` (Tauri identifier `com.exotika.desktop`).
+- **Default backups:** `%LOCALAPPDATA%\com.exotika.desktop\backups\` (rotated `exo_backup_*.db`).
 
-## Безопасность и секреты
+Optional backup folder can be set in **Data & backup** in the app. Avoid opening the DB with other tools while the app holds a lock unless you understand the risk.
 
-- Ключ **OpenRouter** и прочие секреты не хранятся в репозитории; задаются через приложение и OS keyring.
-- Не коммитьте `.env`, `.tauri/*.key`, экспорты базы с личными данными.
+---
 
-## Лицензия
+## Contributing
 
-Проект распространяется под лицензией **MIT**; текст в файле [LICENSE](LICENSE).
+We welcome **pull requests** and focused issues. Roadmap items are tracked by phase in [`docs/plan/`](docs/plan/README.md); picking a small scoped task from an open phase is the fastest way to help. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) (branching, CI expectations, no secrets in commits). If you plan a larger change, open an issue first so we can align on scope.
+
+<table><tr><td>
+
+**Ways to help:** bug fixes, docs (EN/RU), tests, UX polish, and features that match the spec phases. MIT licensed — contributions are expected to follow the same license.
+
+</td></tr></table>
+
+---
+
+## Security
+
+- **OpenRouter** and other secrets are **not** stored in the repo; configure the app and OS secure storage.
+- Do not commit `.env`, `.tauri/*.key`, or database dumps with personal data.
+
+---
+
+## License
+
+Released under the **MIT License** — see [LICENSE](LICENSE).
