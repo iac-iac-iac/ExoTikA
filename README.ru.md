@@ -1,5 +1,6 @@
 <div align="center">
 
+[![GitHub release](https://img.shields.io/github/v/release/iac-iac-iac/ExoTikA?label=release)](https://github.com/iac-iac-iac/ExoTikA/releases)
 [![CI](https://github.com/iac-iac-iac/ExoTikA/actions/workflows/ci.yml/badge.svg)](https://github.com/iac-iac-iac/ExoTikA/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Tauri](https://img.shields.io/badge/Tauri-2-FFC131?logo=tauri)](https://v2.tauri.app)
